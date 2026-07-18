@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Redline — AI Resume Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-row">
+    <span class="wordmark">AI RESUME BUILDER<span class="wordmark-dot">.</span></span>
+    <span class="topbar-tag">........</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">AI resume editor</p>
+        <h1>Your experience,<br>tuned to <em>this</em> job.</h1>
+        <p class="hero-sub">
+          Paste your resume and a job description. Redline rewrites your real
+          bullet points to match the role's language — and flags, in the open,
+          any skill the posting wants that you don't have yet.
+        </p>
+        <a href="#workspace" class="btn btn-primary">Start editing</a>
+      </div>
+
+     
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how">
+    <div class="wrap">
+      <ol class="how-list">
+        <li>
+          <span class="how-num">01</span>
+          <h3>Paste your experience</h3>
+          <p>Bring your real bullet points. Redline never invents skills you don't have.</p>
+        </li>
+        <li>
+          <span class="how-num">02</span>
+          <h3>Paste the job description</h3>
+          <p>The posting's language becomes the target vocabulary for the rewrite.</p>
+        </li>
+        <li>
+          <span class="how-num">03</span>
+          <h3>Get an honest edit</h3>
+          <p>Matched skills are rewritten to stand out. Missing ones are named, not hidden.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- WORKSPACE -->
+  <section class="workspace" id="workspace">
+    <div class="wrap">
+      <h2 class="section-title">The desk</h2>
+
+      <form class="desk" id="tailor-form">
+        <div class="card">
+          <label for="resume">Your experience</label>
+          <textarea id="resume" rows="10" placeholder="- Developed a student management system using Java and MySQL.
+- Handled basic bug fixing and UI adjustments.
+- Familiar with Python basics and HTML/CSS."></textarea>
+        </div>
+
+        <div class="card">
+          <label for="job">Target job description</label>
+          <textarea id="job" rows="10" placeholder="Looking for a Junior Software Engineer. Must have experience with Python, relational databases (SQL), and automated testing frameworks like PyTest."></textarea>
+        </div>
+
+        <div class="desk-action">
+          <button type="submit" class="btn btn-primary" id="submit-btn">
+            <span class="pencil-icon" aria-hidden="true"></span>
+            Tailor my resume
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- OUTPUT -->
+  <section class="output" id="output-section" hidden>
+    <div class="wrap">
+      <h2 class="section-title">The edit</h2>
+      <div id="output-status" class="status" role="status"></div>
+
+      <div class="output-grid">
+        <div class="card card-output">
+          <p class="doc-label">Tailored resume</p>
+          <div id="output-resume" class="output-text"></div>
+        </div>
+        <div class="card card-gaps" id="output-gaps-card" hidden>
+          <p class="doc-label">🚨 Missing skills</p>
+          <div id="output-gaps" class="output-text"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
